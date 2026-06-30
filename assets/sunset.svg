@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sunset.svg = illustration de coucher de soleil créée sur mesure.
+  100% libre de droits (aucun filigrane, aucune attribution), idéale pour
+  une mise en ligne publique. Dessinée en vectoriel : nette à toute taille.
+-->
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Dégradé du ciel : nuit en haut -> embrasement orange vers l'horizon -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#1c1140"/>
+      <stop offset="0.28" stop-color="#46224f"/>
+      <stop offset="0.50" stop-color="#8a3460"/>
+      <stop offset="0.66" stop-color="#c94e58"/>
+      <stop offset="0.80" stop-color="#f47a3f"/>
+      <stop offset="0.90" stop-color="#ffb259"/>
+      <stop offset="1"    stop-color="#ffd98a"/>
+    </linearGradient>
+
+    <!-- Halo lumineux autour du soleil -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0"   stop-color="#fff4cf" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffd277" stop-opacity="0.55"/>
+      <stop offset="1"   stop-color="#ff9a4c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Mer -->
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#d96a4f"/>
+      <stop offset="0.18" stop-color="#a8456a"/>
+      <stop offset="0.55" stop-color="#5c2a55"/>
+      <stop offset="1"   stop-color="#1a0f30"/>
+    </linearGradient>
+
+    <!-- Reflet du soleil sur l'eau -->
+    <linearGradient id="reflet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ciel -->
+  <rect width="1600" height="610" fill="url(#sky)"/>
+
+  <!-- Nuages doux en bandes -->
+  <g opacity="0.16" fill="#ffffff">
+    <ellipse cx="430"  cy="250" rx="300" ry="20"/>
+    <ellipse cx="1180" cy="200" rx="250" ry="16"/>
+    <ellipse cx="860"  cy="350" rx="340" ry="22"/>
+    <ellipse cx="300"  cy="430" rx="220" ry="16"/>
+  </g>
+  <g opacity="0.10" fill="#3a1530">
+    <ellipse cx="1050" cy="470" rx="380" ry="16"/>
+    <ellipse cx="520"  cy="520" rx="300" ry="14"/>
+  </g>
+
+  <!-- Halo + disque du soleil, posé sur l'horizon -->
+  <circle cx="800" cy="600" r="460" fill="url(#glow)"/>
+  <circle cx="800" cy="600" r="118" fill="#ffeebb"/>
+
+  <!-- Fine ligne lumineuse à l'horizon -->
+  <rect x="0" y="605" width="1600" height="6" fill="#ffe6a6" opacity="0.5"/>
+
+  <!-- Mer -->
+  <rect x="0" y="610" width="1600" height="290" fill="url(#sea)"/>
+
+  <!-- Reflet du soleil sur la mer -->
+  <rect x="724" y="610" width="152" height="290" fill="url(#reflet)"/>
+  <!-- Quelques scintillements horizontaux sur l'eau -->
+  <g fill="#ffe6a6" opacity="0.5">
+    <rect x="700" y="650" width="200" height="3" rx="1.5"/>
+    <rect x="730" y="690" width="150" height="3" rx="1.5"/>
+    <rect x="690" y="735" width="230" height="3" rx="1.5"/>
+    <rect x="745" y="780" width="120" height="3" rx="1.5"/>
+  </g>
+</svg>

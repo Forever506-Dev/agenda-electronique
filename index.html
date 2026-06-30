@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  ┌─────────────────────────────────────────────────────────────┐
+  │  AGENDA ÉLECTRONIQUE                                         │
+  │  Une mini-application web pour gérer ses événements.         │
+  │  index.html = structure | styles.css = apparence            │
+  │  script.js  = logique (ajouter / sauvegarder / supprimer)   │
+  └─────────────────────────────────────────────────────────────┘
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agenda électronique : organisez vos événements et vos tâches." />
+  <title>Agenda Électronique</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ====================== EN-TÊTE DE L'APPLICATION ====================== -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="6.5" width="24" height="21.5" rx="5" stroke="#fff" stroke-width="2.2"/>
+            <path d="M4 13 H28" stroke="#fff" stroke-width="2.2"/>
+            <path d="M11 4 V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 4 V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="18" y="17.5" width="6.5" height="6.5" rx="2" fill="#fff"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Agenda Électronique</h1>
+          <p class="today" id="today">—</p>
+        </div>
+      </div>
+
+      <!-- Petites statistiques mises à jour par le JavaScript -->
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statUpcoming">0</span>
+          <span class="stat-label">À venir</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statDone">0</span>
+          <span class="stat-label">Terminés</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== CONTENU PRINCIPAL ====================== -->
+  <main class="layout">
+
+    <!-- ---------- Colonne de gauche : le formulaire d'ajout / d'édition ---------- -->
+    <section class="panel form-panel" id="formPanel">
+      <h2 class="panel-title" id="formTitle">Ajouter un événement</h2>
+
+      <!-- Le JavaScript intercepte l'envoi de ce formulaire -->
+      <form id="eventForm" class="event-form">
+        <label class="field">
+          <span>Titre</span>
+          <input type="text" id="title" placeholder="Ex. Rendez-vous dentiste" required />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="date" required />
+          </label>
+          <label class="field">
+            <span>Heure</span>
+            <input type="time" id="time" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Catégorie</span>
+          <select id="category">
+            <option value="travail">Travail</option>
+            <option value="perso">Personnel</option>
+            <option value="sante">Santé</option>
+            <option value="etudes">Études</option>
+            <option value="autre">Autre</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Rappel</span>
+          <select id="reminder">
+            <option value="none">Aucun rappel</option>
+            <option value="0">À l'heure de l'événement</option>
+            <option value="10">10 minutes avant</option>
+            <option value="30">30 minutes avant</option>
+            <option value="60">1 heure avant</option>
+            <option value="1440">1 jour avant</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Note (facultatif)</span>
+          <textarea id="note" rows="2" placeholder="Détails supplémentaires..."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">+ Ajouter à l'agenda</button>
+          <button type="button" class="btn-ghost" id="cancelEdit" hidden>Annuler</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---------- Colonne de droite : calendrier + liste ---------- -->
+    <div class="right-col">
+
+      <!-- ===== Calendrier (vue mois ou vue année) ===== -->
+      <section class="panel calendar-panel">
+        <div class="cal-toolbar">
+          <div class="cal-nav">
+            <button class="cal-arrow" id="prevBtn" aria-label="Précédent">‹</button>
+            <h2 class="cal-title" id="calTitle">—</h2>
+            <button class="cal-arrow" id="nextBtn" aria-label="Suivant">›</button>
+          </div>
+          <div class="cal-actions">
+            <button class="btn-today" id="todayBtn">Aujourd'hui</button>
+            <div class="view-toggle" id="viewToggle">
+              <button class="active" data-view="month">Mois</button>
+              <button data-view="year">Année</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vue MOIS : en-têtes des jours + grille -->
+        <div id="calMonth" class="cal-month">
+          <div class="cal-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span>
+            <span>Ven</span><span>Sam</span><span>Dim</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <!-- Vue ANNÉE : 12 mini-mois (remplie par le JavaScript) -->
+        <div id="calYear" class="cal-year" hidden></div>
+      </section>
+
+      <!-- ===== Liste des événements ===== -->
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2 class="panel-title" id="listTitle">Mes événements</h2>
+
+          <!-- Boutons de filtre -->
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="all">Tous</button>
+            <button class="filter" data-filter="upcoming">À venir</button>
+            <button class="filter" data-filter="done">Terminés</button>
+          </div>
+        </div>
+
+        <!-- Bandeau affiché quand un jour est sélectionné dans le calendrier -->
+        <div class="day-filter-bar" id="dayFilterBar" hidden>
+          <span id="dayFilterLabel"></span>
+          <button id="clearDay">✕ Voir tout</button>
+        </div>
+
+        <!-- La liste est remplie dynamiquement par le JavaScript -->
+        <div id="eventList" class="event-list"></div>
+
+        <!-- Message affiché quand il n'y a aucun événement -->
+        <div id="emptyState" class="empty-state">
+          <span class="empty-icon">🗓️</span>
+          <p>Aucun événement pour le moment.<br />Ajoute ton premier événement à gauche !</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Agenda Électronique · vos données sont enregistrées dans votre navigateur.</p>
+  </footer>
+
+  <!-- Conteneur des notifications à l'écran (rappels) -->
+  <div class="toasts" id="toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Fichiers système et de l'éditeur à ne pas envoyer sur GitHub
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
